@@ -121,7 +121,6 @@ export default function Home() {
           <ContactLink label="Email" href={`mailto:${site.email}`} text={site.email} />
           <ContactLink label="LinkedIn" href={site.linkedin} text="in/srikrishna-venugopal" />
           <ContactLink label="GitHub" href={site.github} text="github.com/KrishLOL" />
-          <ContactLink label="Résumé" href={site.resume} text="resume.pdf" />
         </ul>
       </Section>
     </>
@@ -150,9 +149,6 @@ function Hero() {
             className="rounded-[3px] bg-fg px-4 py-2 font-medium text-ink transition-colors hover:bg-copper"
           >
             View projects
-          </a>
-          <a href={site.resume} className="prose-link">
-            Résumé
           </a>
           <a href={`mailto:${site.email}`} className="prose-link">
             Email

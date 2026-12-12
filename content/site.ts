@@ -18,7 +18,6 @@ export const site = {
   email: "krishvenu9@gmail.com",
   github: "https://github.com/KrishLOL",
   linkedin: "https://www.linkedin.com/in/srikrishna-venugopal-7562362a6",
-  resume: "/resume.pdf",
   facts: [
     { label: "Design team", value: "Western Formula Racing, electrical" },
     { label: "Based in", value: "London, ON · from Mississauga" },

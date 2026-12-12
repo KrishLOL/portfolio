@@ -25,10 +25,10 @@ export function SiteHeader() {
             ))}
             <li>
               <a
-                href={site.resume}
+                href={`mailto:${site.email}`}
                 className="rounded-[3px] border border-line px-2.5 py-1 font-mono text-xs text-fg hover:border-copper hover:text-copper"
               >
-                Résumé
+                Email
               </a>
             </li>
           </ul>
