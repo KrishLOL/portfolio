@@ -64,3 +64,134 @@ html {
   color: var(--color-copper);
   text-decoration-thickness: 2px;
 }
+
+/* ---------- Motion ---------- */
+
+/* Scroll reveal. Only hides things once JS has marked the page, so no-JS visitors see everything. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Section rail: a short trace that draws in and a via that lights when the section arrives. */
+.rail-trace {
+  transform-origin: left center;
+}
+.js [data-reveal] .rail-trace {
+  transform: scaleX(0);
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 150ms;
+}
+.js [data-reveal].is-in .rail-trace {
+  transform: scaleX(1);
+}
+.js [data-reveal] .rail-via {
+  background: var(--color-line);
+  transition: background 300ms ease 700ms, box-shadow 300ms ease 700ms;
+}
+.js [data-reveal].is-in .rail-via {
+  background: var(--color-copper);
+  box-shadow: 0 0 0 3px rgb(201 138 91 / 0.15);
+}
+
+/* Board traces draw themselves once, then signals run along them. */
+@keyframes trace-draw {
+  from {
+    stroke-dashoffset: var(--len, 400);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.board-trace {
+  stroke-dasharray: var(--len, 400);
+  stroke-dashoffset: 0;
+  animation: trace-draw 1100ms cubic-bezier(0.4, 0.1, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+  transition: stroke 200ms ease;
+}
+@keyframes pad-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.board-fade {
+  animation: pad-in 500ms ease both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Lamp glow for the lab. */
+.lamp {
+  transition: background-color 60ms linear, box-shadow 60ms linear;
+}
+
+/* Subtle copper-plane dot grid used behind boards. */
+.dot-grid {
+  background-image: radial-gradient(rgb(236 235 231 / 0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-reveal] .rail-trace {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .board-trace,
+  .board-fade {
+    animation: none;
+  }
+}
+
+.led {
+  fill: #3a2a20;
+  transition: fill 80ms linear;
+}
+.led[data-on="1"] {
+  fill: var(--color-copper);
+  filter: drop-shadow(0 0 3px rgb(201 138 91 / 0.8));
+}
+
+.lamp[data-on="1"][data-kind="rtml"] {
+  background: #e0a46f;
+  box-shadow: 0 0 18px 2px rgb(224 164 111 / 0.45);
+}
+.lamp[data-on="1"][data-kind="green"] {
+  background: #5fbf7f;
+  box-shadow: 0 0 18px 2px rgb(95 191 127 / 0.4);
+}
+.lamp[data-on="1"][data-kind="red"] {
+  background: #e0605a;
+  box-shadow: 0 0 18px 2px rgb(224 96 90 / 0.45);
+}
+
+/* Status LED: square, blinks at 1 Hz like the RTML. */
+@keyframes blink-1hz {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.2;
+  }
+}
+.status-led {
+  border-radius: 1px;
+  box-shadow: 0 0 6px rgb(201 138 91 / 0.7);
+  animation: blink-1hz 1s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-led {
+    animation: none;
+  }
+}

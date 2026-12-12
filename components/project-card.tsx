@@ -6,7 +6,7 @@ import type { Project } from "@/content/types";
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const href = `/projects/${project.slug}/`;
   return (
-    <article className="group grid gap-6 border-t border-line py-10 first:border-t-0 first:pt-0 md:grid-cols-9 md:gap-8">
+    <article data-reveal className="group grid gap-6 border-t border-line py-9 first:border-t-0 first:pt-0 md:grid-cols-9 md:gap-10">
       <div className="md:col-span-5">
         <p className="font-mono text-xs text-faint">
           {String(index + 1).padStart(2, "0")} · {project.context}
@@ -24,7 +24,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         <ul className="mt-5 space-y-1.5 font-mono text-[0.8125rem] text-fg">
           {project.specs.map((spec) => (
             <li key={spec} className="flex gap-3">
-              <span aria-hidden="true" className="mt-[0.6em] h-px w-3 shrink-0 bg-faint" />
+              <span aria-hidden="true" className="mt-[0.6em] h-px w-3 shrink-0 bg-faint transition-all duration-300 group-hover:w-5 group-hover:bg-copper" />
               <span>{spec}</span>
             </li>
           ))}
@@ -37,7 +37,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           View project →
         </Link>
       </div>
-      <Link href={href} tabIndex={-1} aria-hidden="true" className={`md:col-span-4 ${project.thumbnail ? "block" : "hidden md:block"}`}>
+      <Link href={href} tabIndex={-1} aria-hidden="true" className={`overflow-hidden rounded-[4px] md:col-span-4 ${project.thumbnail ? "block" : "hidden md:block"}`}>
         {project.thumbnail ? (
           <Image
             src={project.thumbnail.src}
@@ -45,7 +45,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             width={project.thumbnail.width}
             height={project.thumbnail.height}
             sizes="(min-width: 768px) 420px, 100vw"
-            className="aspect-[4/3] w-full rounded-[3px] border border-line bg-panel object-cover object-left-top"
+            className="aspect-[4/3] w-full rounded-[4px] border border-line bg-panel object-cover object-left-top transition-[transform,border-color] duration-500 group-hover:scale-[1.025] group-hover:border-copper/50"
           />
         ) : (
           <SpecPlate project={project} />

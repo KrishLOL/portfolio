@@ -9,7 +9,8 @@ export type Block =
   | { type: "p"; text: string }
   | { type: "list"; items: string[] }
   | { type: "figure"; image: Image; caption: string }
-  | { type: "tssiDiagram" };
+  | { type: "tssiDiagram" }
+  | { type: "tssiSim" };
 
 export type Section = {
   heading: string;

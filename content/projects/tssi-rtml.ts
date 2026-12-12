@@ -149,5 +149,15 @@ export const tssiRtml: Project = {
         },
       ],
     },
+    {
+      heading: "Try it",
+      blocks: [
+        {
+          type: "p",
+          text: "This runs the Rev A behaviour in your browser: flip the inputs and watch the lamps and the nets. It follows the same rules the gates do, but it's a model, not a circuit simulation. There's more in the lab.",
+        },
+        { type: "tssiSim" },
+      ],
+    },
   ],
 };

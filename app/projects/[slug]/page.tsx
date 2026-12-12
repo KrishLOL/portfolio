@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectBody } from "@/components/project-body";
+import { ScrollTrace } from "@/components/scroll-trace";
 import { getProject, projectsWithPages } from "@/content/projects";
 
 type Params = { slug: string };
@@ -33,12 +34,13 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   if (!project?.sections) notFound();
 
   return (
-    <article className="pb-24 pt-12 md:pt-16">
+    <article className="pb-20 pt-10 md:pt-14">
+      <ScrollTrace />
       <Link href="/#projects" className="font-mono text-xs text-faint hover:text-copper">
         ← All projects
       </Link>
 
-      <header className="mt-10 max-w-3xl">
+      <header className="mt-8 max-w-4xl">
         <p className="font-mono text-xs text-faint">
           {project.context}
           {project.status ? <span className="text-copper"> · {project.status}</span> : null}
@@ -58,7 +60,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         ) : null}
       </header>
 
-      <div className="mt-14 grid gap-12 border-t border-line pt-12 lg:grid-cols-12">
+      <div className="mt-12 grid gap-12 border-t border-line pt-10 lg:grid-cols-12">
         <aside aria-label="Project specs" className="min-w-0 lg:col-span-3 lg:col-start-10 lg:order-2">
           {project.facts?.length ? (
             <dl className="space-y-4 lg:sticky lg:top-24">
@@ -71,7 +73,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             </dl>
           ) : null}
         </aside>
-        <div className="min-w-0 lg:col-span-8 lg:order-1">
+        <div className="min-w-0 lg:col-span-9 lg:order-1">
           <ProjectBody sections={project.sections} />
         </div>
       </div>
