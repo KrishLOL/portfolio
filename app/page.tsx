@@ -213,10 +213,10 @@ function Hero() {
 }
 
 const stats = [
-  { to: 2027, from: 2015, suffix: "", label: "Summer co-op I'm looking for, in hardware, PCB or embedded", href: "#contact", cta: "Get in touch" },
-  { to: 2, suffix: "nd", label: "year of Electrical Engineering at Western, AISE option", href: "/about/", cta: "About me" },
-  { to: 20, suffix: "+", label: "students I tutored one-on-one, 2023 to 2025", href: "#experience", cta: "Experience" },
-  { to: featuredProjects.length, suffix: "", label: "featured projects, from a logic-gate safety board to a live web app", href: "#projects", cta: "See them" },
+  { to: 2, from: 0, suffix: "nd", label: "year of Electrical Engineering at Western, AISE option", href: "/about/", cta: "About me" },
+  { to: featuredProjects.length, from: 0, suffix: "", label: "featured projects, from a logic-gate safety board to a live web app", href: "#projects", cta: "See them" },
+  { to: 52, from: 0, suffix: "", label: "FSAE 2027 rules tracked in the TSSI/RTML requirements matrix", href: "/projects/tssi-rtml/", cta: "The board" },
+  { to: 307, from: 0, suffix: "", label: "Western Engineering courses in Purpleprint, built and run solo", href: "/projects/purpleprint/", cta: "Purpleprint" },
 ];
 
 function Stats() {
