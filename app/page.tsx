@@ -213,22 +213,31 @@ function Hero() {
 }
 
 const stats = [
-  { n: 62, label: "component designators on the TSSI/RTML Rev 0 schematic" },
-  { n: 52, label: "FSAE 2027 rules tracked in its requirements matrix" },
-  { n: 307, label: "Western Engineering courses in Purpleprint" },
-  { n: 113, label: "automated tests in Purpleprint's CI, unit and end-to-end" },
+  { to: 2027, from: 2015, suffix: "", label: "Summer co-op I'm looking for, in hardware, PCB or embedded", href: "#contact", cta: "Get in touch" },
+  { to: 2, suffix: "nd", label: "year of Electrical Engineering at Western, AISE option", href: "/about/", cta: "About me" },
+  { to: 20, suffix: "+", label: "students I tutored one-on-one, 2023 to 2025", href: "#experience", cta: "Experience" },
+  { to: featuredProjects.length, suffix: "", label: "featured projects, from a logic-gate safety board to a live web app", href: "#projects", cta: "See them" },
 ];
 
 function Stats() {
   return (
-    <section aria-label="By the numbers" className="grid grid-cols-2 gap-px overflow-hidden rounded-[6px] border border-line bg-line lg:grid-cols-4">
+    <section aria-label="At a glance" className="grid grid-cols-2 gap-px overflow-hidden rounded-[8px] border border-line bg-line lg:grid-cols-4">
       {stats.map((s, i) => (
-        <div key={s.label} className="bg-ink p-5 md:p-6" data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
-          <p className="font-mono text-3xl font-medium text-fg md:text-4xl">
-            <CountUp to={s.n} />
-          </p>
-          <p className="mt-2 text-sm leading-snug text-muted">{s.label}</p>
-        </div>
+        <a
+          key={s.label}
+          href={s.href}
+          className="group flex flex-col bg-ink p-5 transition-colors hover:bg-panel md:p-6"
+          data-reveal
+          style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
+        >
+          <span className="font-mono text-3xl font-medium text-fg md:text-4xl">
+            <CountUp to={s.to} from={s.from} suffix={s.suffix} />
+          </span>
+          <span className="mt-2 text-sm leading-snug text-muted">{s.label}</span>
+          <span className="mt-auto pt-4 font-mono text-xs text-faint transition-colors group-hover:text-copper">
+            {s.cta} <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+          </span>
+        </a>
       ))}
     </section>
   );

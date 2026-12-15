@@ -81,7 +81,7 @@ export const skills = [
   },
   {
     group: "Tools",
-    items: ["Git and GitHub", "Claude Code", "VS Code", "Excel"],
+    items: ["Git and GitHub", "VS Code", "Excel"],
   },
 ];
 

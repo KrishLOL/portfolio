@@ -60,16 +60,17 @@ export const thisSite: Project = {
         {
           type: "list",
           items: [
-            "Section labels borrow PCB reference designators (U1, J1, R1). That's the only electrical nod.",
-            "One accent colour, copper, used for links and focus states and nothing else.",
-            "Schibsted Grotesk for text because it's a newspaper grotesk with some edge, and IBM Plex Mono for labels and specs.",
-            "Images are pre-sized WebP files, so the static export ships no image server and still loads fast.",
+            "The home page is a clickable circuit board. Every part routes to a section of the site.",
+            "The lab runs a behaviour model of the TSSI/RTML logic, a Schmitt trigger demo and an RC blink tuner, all in the browser.",
+            "Section labels borrow PCB reference designators (U1, J1, R1).",
+            "One accent colour, copper. Schibsted Grotesk for text, IBM Plex Mono for labels and specs.",
+            "Every animation switches off when a visitor's system asks for reduced motion.",
             "No analytics, no cookies, no theme toggle.",
           ],
         },
         {
           type: "p",
-          text: "I built it with Claude Code, from an inventory of my real files: the Altium schematic, the requirements matrix, the Purpleprint repo and my ES 1050 submissions.",
+          text: "Everything on it comes from my real files: the Altium schematic, the requirements matrix, the Purpleprint repo and my ES 1050 submissions.",
         },
       ],
     },

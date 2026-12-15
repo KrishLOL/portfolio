@@ -198,30 +198,12 @@ html {
 
 /* ---------- Overhaul: logo, ambience, hero, cards ---------- */
 
-.logo-signal path {
-  stroke-dasharray: 10;
-  stroke-dashoffset: 10;
+.logo-dot {
+  transition: filter 250ms ease;
 }
-@keyframes sig-in {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.group:hover .logo-signal path,
-.group:focus-visible .logo-signal path {
-  animation: sig-in 420ms ease-out forwards;
-}
-.group:hover .logo-signal .logo-signal-out,
-.group:focus-visible .logo-signal .logo-signal-out {
-  animation-delay: 380ms;
-}
-.logo-via {
-  transition: fill 200ms ease 650ms, filter 200ms ease 650ms;
-}
-.group:hover .logo-via,
-.group:focus-visible .logo-via {
-  fill: var(--color-copper);
-  filter: drop-shadow(0 0 4px rgb(201 138 91 / 0.9));
+.group:hover .logo-dot,
+.group:focus-visible .logo-dot {
+  filter: drop-shadow(0 0 3px rgb(201 138 91 / 0.95));
 }
 
 /* Film grain over everything, very faint. Static SVG noise, no animation. */
@@ -325,12 +307,7 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .trace-flow,
   .word-in,
-  .marquee-track,
-  .group:hover .logo-signal path {
+  .marquee-track {
     animation: none;
-  }
-  .logo-signal path {
-    stroke-dashoffset: 0;
-    opacity: 0;
   }
 }
