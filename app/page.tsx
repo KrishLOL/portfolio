@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CountUp } from "@/components/count-up";
+import { HeroBackdrop } from "@/components/hero-backdrop";
 import { HeroBoard, type BoardPart } from "@/components/hero-board";
 import { ProjectCard } from "@/components/project-card";
 import { Section } from "@/components/section";
@@ -19,9 +21,11 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Stats />
+      <SkillTicker />
 
       <Section id="projects" designator="U1" title="Projects">
-        <div>
+        <div className="grid gap-5 lg:grid-cols-2">
           {featuredProjects.map((project, i) => (
             <ProjectCard key={project.slug} project={project} index={i} />
           ))}
@@ -48,7 +52,7 @@ export default function Home() {
               </>
             );
             const cls =
-              "group block h-full rounded-[4px] border border-line bg-panel/50 p-5 transition-colors hover:border-[#3a3a41] hover:bg-panel";
+              "glow-card group block h-full rounded-[6px] border border-line bg-panel/50 p-5 transition-colors hover:bg-panel";
             return (
               <li key={p.slug} data-reveal style={{ ["--reveal-delay" as string]: `${i * 80}ms` }}>
                 {p.sections ? (
@@ -65,7 +69,7 @@ export default function Home() {
       </Section>
 
       <Section id="experience" designator="J1" title="Experience">
-        <ol className="grid gap-x-10 lg:grid-cols-2">
+        <ol className="grid gap-x-10 md:grid-cols-2 xl:grid-cols-3">
           {experience.map((e) => (
             <li key={e.role + e.org} className="group flex gap-4 border-b border-line py-4">
               <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-line transition-colors group-hover:bg-copper" />
@@ -82,7 +86,7 @@ export default function Home() {
       <Section id="skills" designator="R1" title="Skills">
         <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {skills.map((s, i) => (
-            <div key={s.group} className="rounded-[4px] border border-line p-4">
+            <div key={s.group} className="glow-card rounded-[6px] border border-line bg-panel/30 p-4">
               <dt className="flex items-center justify-between font-mono text-xs text-faint">
                 {s.group}
                 <span className="text-copper/70">R1.{i + 1}</span>
@@ -144,7 +148,13 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="grid items-center gap-10 pb-14 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-12 lg:pb-20">
+    <section aria-labelledby="hero-title" className="relative" data-pointer-area>
+      <div aria-hidden="true" className="absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 overflow-hidden">
+        <HeroBackdrop />
+        <div className="hero-glow absolute inset-0" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-ink" />
+      </div>
+      <div className="relative grid items-center gap-10 pb-14 pt-10 md:pt-16 lg:grid-cols-12 lg:gap-12 lg:pb-20">
       <div className="lg:col-span-6">
         <p className="flex flex-wrap gap-x-2 font-mono text-xs text-faint">
           <span className="whitespace-nowrap">{site.program}</span>
@@ -154,7 +164,10 @@ function Hero() {
           <span className="whitespace-nowrap">{site.year}</span>
         </p>
         <h1 id="hero-title" className="mt-5 text-display font-semibold">
-          {site.name}
+          <span className="word-in">{site.name.split(" ")[0]}</span>{" "}
+          <span className="word-in copper-text" style={{ ["--d" as string]: "140ms" }}>
+            {site.name.split(" ").slice(1).join(" ")}
+          </span>
         </h1>
         <p className="mt-6 max-w-[34rem] text-xl leading-snug text-fg md:text-[1.375rem]">{site.description}</p>
         <p className="mt-3 text-muted">{site.tagline}</p>
@@ -194,7 +207,52 @@ function Hero() {
       <div className="lg:col-span-6">
         <HeroBoard parts={parts} idle="Hover a part to trace it. Click to go there." />
       </div>
+      </div>
     </section>
+  );
+}
+
+const stats = [
+  { n: 62, label: "component designators on the TSSI/RTML Rev 0 schematic" },
+  { n: 52, label: "FSAE 2027 rules tracked in its requirements matrix" },
+  { n: 307, label: "Western Engineering courses in Purpleprint" },
+  { n: 113, label: "automated tests in Purpleprint's CI, unit and end-to-end" },
+];
+
+function Stats() {
+  return (
+    <section aria-label="By the numbers" className="grid grid-cols-2 gap-px overflow-hidden rounded-[6px] border border-line bg-line lg:grid-cols-4">
+      {stats.map((s, i) => (
+        <div key={s.label} className="bg-ink p-5 md:p-6" data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
+          <p className="font-mono text-3xl font-medium text-fg md:text-4xl">
+            <CountUp to={s.n} />
+          </p>
+          <p className="mt-2 text-sm leading-snug text-muted">{s.label}</p>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function SkillTicker() {
+  const items = skills.flatMap((s) => s.items);
+  const row = (hidden: boolean) => (
+    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-8 pr-8">
+      {items.map((it) => (
+        <li key={it} className="flex items-center gap-8 whitespace-nowrap font-mono text-sm text-muted">
+          {it}
+          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-copper/70" />
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <div className="marquee mt-10 overflow-hidden border-y border-line py-4" aria-label="Tools and skills">
+      <div className="marquee-track flex w-max">
+        {row(false)}
+        {row(true)}
+      </div>
+    </div>
   );
 }
 
@@ -203,7 +261,7 @@ function ContactLink({ label, href, text }: { label: string; href: string; text:
     <li>
       <a
         href={href}
-        className="group flex items-baseline justify-between gap-4 rounded-[3px] border border-line px-4 py-3 transition-colors hover:border-copper"
+        className="glow-card group flex items-baseline justify-between gap-4 rounded-[6px] border border-line px-4 py-3.5 transition-colors"
       >
         <span className="text-faint">{label}</span>
         <span className="truncate text-fg transition-colors group-hover:text-copper">{text} →</span>

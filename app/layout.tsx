@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Schibsted_Grotesk } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
+import { PointerGlow } from "@/components/pointer-glow";
 import { RevealObserver } from "@/components/reveal-observer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/content/site";
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
   },
   description,
   authors: [{ name: site.name }],
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     title: site.name,
@@ -52,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body className="min-h-screen bg-ink font-sans text-fg">
+      <body className="min-h-screen overflow-x-clip bg-ink font-sans text-fg">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-[3px] focus:bg-fg focus:px-3 focus:py-2 focus:text-ink"
@@ -65,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <SiteFooter />
         <RevealObserver />
+        <PointerGlow />
       </body>
     </html>
   );

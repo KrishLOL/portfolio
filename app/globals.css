@@ -195,3 +195,142 @@ html {
     animation: none;
   }
 }
+
+/* ---------- Overhaul: logo, ambience, hero, cards ---------- */
+
+.logo-signal path {
+  stroke-dasharray: 10;
+  stroke-dashoffset: 10;
+}
+@keyframes sig-in {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.group:hover .logo-signal path,
+.group:focus-visible .logo-signal path {
+  animation: sig-in 420ms ease-out forwards;
+}
+.group:hover .logo-signal .logo-signal-out,
+.group:focus-visible .logo-signal .logo-signal-out {
+  animation-delay: 380ms;
+}
+.logo-via {
+  transition: fill 200ms ease 650ms, filter 200ms ease 650ms;
+}
+.group:hover .logo-via,
+.group:focus-visible .logo-via {
+  fill: var(--color-copper);
+  filter: drop-shadow(0 0 4px rgb(201 138 91 / 0.9));
+}
+
+/* Film grain over everything, very faint. Static SVG noise, no animation. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hero ambience: a copper glow that follows the pointer, set by --mx/--my. */
+.hero-glow {
+  background: radial-gradient(
+    600px circle at var(--mx, 70%) var(--my, 30%),
+    rgb(201 138 91 / 0.11),
+    transparent 60%
+  );
+  transition: background 120ms linear;
+}
+
+/* Background traces: dashes flow along them slowly. */
+@keyframes flow {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+.trace-flow {
+  stroke-dasharray: 6 194;
+  animation: flow var(--dur, 9s) linear infinite;
+  animation-delay: var(--d, 0s);
+}
+
+/* Name: each word rises out of a blur. */
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.word-in {
+  display: inline-block;
+  animation: word-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.copper-text {
+  background: linear-gradient(100deg, #f0bd8f 0%, #d99a67 45%, #c98a5b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Skill ticker. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Cards: a border glow that follows the pointer (--cx/--cy set per card). */
+.glow-card {
+  position: relative;
+  isolation: isolate;
+}
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--cx, 50%) var(--cy, 0%), rgb(201 138 91 / 0.75), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-flow,
+  .word-in,
+  .marquee-track,
+  .group:hover .logo-signal path {
+    animation: none;
+  }
+  .logo-signal path {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}

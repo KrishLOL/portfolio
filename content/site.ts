@@ -4,8 +4,7 @@
 export const site = {
   name: "Srikrishna Venugopal",
   shortName: "Krish",
-  // TODO: set NEXT_PUBLIC_SITE_URL in Vercel once the domain is bought.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://srikrishna-venugopal.vercel.app",
+  url: "https://srikrishnavenugopal.com",
   status: "Seeking Summer 2027 co-op",
   program: "Electrical Engineering, AISE option",
   school: "Western University",

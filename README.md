@@ -42,5 +42,5 @@ Vercel picks up a Next.js static export with no extra config:
 
 1. Push this repo to GitHub.
 2. On vercel.com, choose Add New → Project and import the repo. Keep the defaults.
-3. Under Settings → Environment Variables, set `NEXT_PUBLIC_SITE_URL` to the final address, e.g. `https://srikrishna-venugopal.vercel.app` or a custom domain. Canonical URLs, the sitemap and the Open Graph image all use it.
+3. The site's address lives in `content/site.ts` (`url`). Canonical URLs, the sitemap, robots.txt and the Open Graph image all use it.
 4. Under Settings → Domains, add the domain and set the DNS records Vercel shows you at your registrar.
