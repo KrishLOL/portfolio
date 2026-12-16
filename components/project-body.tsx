@@ -21,14 +21,14 @@ function BlockView({ block }: { block: Block }) {
     case "figure":
       return (
         <figure className="my-8">
-          <a href={block.image.src} className="block" aria-label={`Open full size: ${block.image.alt}`}>
+          <a href={block.image.src} className="block w-fit max-w-full" aria-label={`Open full size: ${block.image.alt}`}>
             <Image
               src={block.image.src}
               alt={block.image.alt}
               width={block.image.width}
               height={block.image.height}
               sizes="(min-width: 1024px) 760px, 100vw"
-              className="h-auto w-full rounded-[3px] border border-line bg-panel"
+              className="h-auto max-h-[80vh] w-auto max-w-full rounded-[3px] border border-line bg-panel"
             />
           </a>
           <figcaption className="mt-3 max-w-prose font-mono text-xs leading-relaxed text-faint">
