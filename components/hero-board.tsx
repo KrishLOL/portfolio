@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 export type BoardPart = {
   key: string;
@@ -50,7 +50,7 @@ const vias: [number, number][] = [
   [40, 280],
 ];
 
-export function HeroBoard({ parts, idle }: { parts: BoardPart[]; idle: string }) {
+export function HeroBoard({ parts, idle }: { parts: BoardPart[]; idle: ReactNode }) {
   const placed: Placed[] = parts.filter((p) => layout[p.key]).map((p) => ({ ...p, ...layout[p.key] }));
   const [active, setActive] = useState<string | null>(null);
   const [tick, setTick] = useState(0);

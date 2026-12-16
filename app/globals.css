@@ -262,6 +262,11 @@ body::before {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* background-clip: text only paints inside the box, and the display
+     line-height is tighter than the font's descenders, so extend the box
+     down (and give the last glyph's overhang room) without moving layout. */
+  padding: 0 0.04em 0.18em 0;
+  margin: 0 -0.04em -0.18em 0;
 }
 
 /* Skill ticker. */

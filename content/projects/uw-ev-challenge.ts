@@ -14,14 +14,13 @@ export const uwEvChallenge: Project = {
     "Aluminum tube frame",
     "Took the car from an empty build space to driving",
   ],
-  order: 4,
-  featured: true,
+  order: 9,
+  featured: false,
   facts: [
     { label: "School", value: "St. Francis Xavier SS, Mississauga" },
     { label: "Role", value: "Founder, then lead engineer" },
-    { label: "Dates", value: "TODO: start to Jun 2025" },
+    { label: "Dates", value: "Until Jun 2025" },
     { label: "Frame", value: "Aluminum tube" },
-    { label: "Team size", value: "TODO" },
   ],
   sections: [
     {
@@ -47,7 +46,7 @@ export const uwEvChallenge: Project = {
       blocks: [
         {
           type: "p",
-          text: "A simple car on an aluminum tube frame. TODO: what the steering setup was, the motor and battery, and any photos.",
+          text: "A simple car on an aluminum tube frame.",
         },
       ],
     },
@@ -58,7 +57,6 @@ export const uwEvChallenge: Project = {
           type: "list",
           items: [
             "Split the car into subsystems and gave each one an owner, so new members had a clear place to start.",
-            "TODO: one technical decision from the build, for example why aluminum tube.",
           ],
         },
       ],
@@ -68,7 +66,7 @@ export const uwEvChallenge: Project = {
       blocks: [
         {
           type: "p",
-          text: "We went from an empty build space to a car that drives. TODO: competition result, if any.",
+          text: "We went from an empty build space to a car that drives.",
         },
       ],
     },

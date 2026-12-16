@@ -205,7 +205,12 @@ function Hero() {
         </dl>
       </div>
       <div className="lg:col-span-6">
-        <HeroBoard parts={parts} idle="Hover a part to trace it. Click to go there." />
+        <HeroBoard parts={parts} idle={
+            <>
+              <span className="pointer-coarse:hidden">Hover a part to trace it. Click to go there.</span>
+              <span className="hidden pointer-coarse:inline">Tap a part to go there.</span>
+            </>
+          } />
       </div>
       </div>
     </section>

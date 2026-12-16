@@ -75,7 +75,7 @@ export default function LabPage() {
       </header>
 
       {experiments.map((e) => (
-        <section key={e.id} id={e.id} aria-labelledby={`${e.id}-title`} className="scroll-mt-20 border-b border-line py-12 last:border-b-0">
+        <section key={e.id} id={e.id} aria-labelledby={`${e.id}-title`} className="scroll-mt-28 md:scroll-mt-20 border-b border-line py-12 last:border-b-0">
           <div className="grid gap-6 lg:grid-cols-12" data-reveal>
             <div className="lg:col-span-4">
               <div className="flex items-center gap-2 font-mono text-xs text-faint">

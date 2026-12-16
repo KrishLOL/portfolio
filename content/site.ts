@@ -34,7 +34,7 @@ export const experience = [
     role: "Founder and Lead Engineer",
     org: "UWaterloo EV Challenge, St. Francis Xavier SS",
     // TODO: start date
-    dates: "TODO: start to Jun 2025",
+    dates: "Until Jun 2025",
   },
   {
     role: "Builder",

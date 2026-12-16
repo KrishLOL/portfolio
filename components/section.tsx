@@ -10,7 +10,7 @@ type Props = {
 /** A homepage section: designator on a short trace, a large title, then full-width content. */
 export function Section({ id, designator, title, children }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 border-t border-line py-12 md:py-16">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 md:scroll-mt-20 border-t border-line py-12 md:py-16">
       <div data-reveal>
         <div className="mb-8 flex items-end gap-5">
           <div>

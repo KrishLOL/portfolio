@@ -39,11 +39,6 @@ export function SiteHeader({ email }: { email: string }) {
                 </li>
               );
             })}
-            <li className="md:hidden">
-              <Link href="/lab/" className="px-2 py-1.5 hover:text-fg">
-                Lab
-              </Link>
-            </li>
             <li className="ml-2">
               <a
                 href={`mailto:${email}`}
@@ -55,6 +50,25 @@ export function SiteHeader({ email }: { email: string }) {
           </ul>
         </nav>
       </div>
+      <nav aria-label="Main, mobile" className="border-t border-line/70 md:hidden">
+        <ul className="mx-auto flex h-10 max-w-7xl items-center justify-between px-3 font-mono text-xs text-muted">
+          {nav.map((item) => {
+            const current = pathname.startsWith(item.match);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={current ? "page" : undefined}
+                  className={`relative block px-2 py-2.5 transition-colors hover:text-fg ${current ? "text-fg" : ""}`}
+                >
+                  {item.label}
+                  {current ? <span aria-hidden="true" className="absolute inset-x-2 -bottom-px h-px bg-copper" /> : null}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </header>
   );
 }

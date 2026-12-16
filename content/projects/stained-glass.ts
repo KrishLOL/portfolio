@@ -26,8 +26,8 @@ export const stainedGlass: Project = {
     1000,
     760,
   ),
-  order: 11,
-  featured: false,
+  order: 4,
+  featured: true,
   facts: [
     { label: "Course", value: "ES 1050, Western Engineering" },
     { label: "Team", value: "5 students" },
