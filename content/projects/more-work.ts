@@ -1,5 +1,7 @@
 import type { Project } from "../types";
 
+export { stainedGlass } from "./stained-glass";
+
 export const scoreboard: Project = {
   slug: "scoreboard",
   title: "Scoreboard",
@@ -11,25 +13,6 @@ export const scoreboard: Project = {
     "One leaderboard for daily web games like Krillion, Fermi and Kabloom, so friends can compare scores and answers.",
   specs: ["Results sync through a dummy account each player adds as a friend on every game"],
   order: 10,
-  featured: false,
-};
-
-export const stainedGlass: Project = {
-  slug: "stained-glass",
-  title: "3D-printed stained glass",
-  context: "ES 1050 fall project",
-  role: "Team of 5",
-  date: "Oct to Nov 2025",
-  summary:
-    "A Toronto skyline panel, printed in PETG on a Prusa MK4 at 0.1 mm layers, with a survey and spectrometer validation plan.",
-  specs: ["Spectrometer test for light-transfer reduction"],
-  thumbnail: {
-    src: "/images/stained-glass/slicer.webp",
-    alt: "PrusaSlicer view of a red Toronto skyline panel on a Prusa MK4 print bed",
-    width: 1000,
-    height: 760,
-  },
-  order: 11,
   featured: false,
 };
 
