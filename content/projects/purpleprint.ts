@@ -23,7 +23,7 @@ export const purpleprint: Project = {
   ],
   thumbnail: img(
     "card.webp",
-    "Purpleprint's Degree Roadmap page showing Year 2 Software Engineering courses by term",
+    "Purpleprint's Prerequisite Paths graph for Electrical Engineering, with Digital Logic Systems highlighted and arrows to the courses it unlocks",
     1000,
     625,
   ),
@@ -67,7 +67,7 @@ export const purpleprint: Project = {
       blocks: [
         {
           type: "figure",
-          image: img("home-hero.webp", "Purpleprint home page with the headline 'Know before you register.' and a search bar", 1600, 438),
+          image: img("home-hero.webp", "Purpleprint home page with the headline 'Know before you register.' in white and purple on a dark grid", 1600, 444),
           caption: "Home. Search across courses, professors and topics.",
         },
         {
@@ -82,13 +82,13 @@ export const purpleprint: Project = {
         },
         {
           type: "figure",
-          image: img("roadmap.webp", "Degree Roadmap page: Year 2 courses for Software Engineering split into Fall and Winter terms", 1600, 1000),
-          caption: "Degree Roadmap. Courses laid out term by term from the official progression sheets.",
+          image: img("roadmap.webp", "Degree Roadmap page for Electrical Engineering with the AISE double degree: Year 2 courses split into Fall and Winter terms", 1600, 1000),
+          caption: "Degree Roadmap, here for Electrical Engineering with the AISE option. Courses laid out term by term from the official progression sheets.",
         },
         {
           type: "figure",
-          image: img("paths.webp", "Prerequisite Paths page for Chemical Engineering showing course cards grouped by prerequisite", 1600, 1000),
-          caption: "Prerequisite Paths. Drawn from the same free-text prerequisites shown on each course page.",
+          image: img("paths.webp", "Prerequisite Paths page for Electrical Engineering with Digital Logic Systems hovered, its full prerequisite text shown and arrows traced to the courses it leads to", 1600, 1000),
+          caption: "Prerequisite Paths. Hover a course to trace everything it needs and everything it unlocks, drawn from the free-text prerequisites in the calendar.",
         },
       ],
     },
